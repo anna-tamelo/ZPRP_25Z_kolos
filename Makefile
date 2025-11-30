@@ -1,9 +1,15 @@
 PYTHON := python3
 
-.PHONY: run test
+.PHONY: venv install run test
+
+venv:
+	$(PYTHON) -m venv .venv
+
+install: venv
+	.venv/bin/pip install -r requirements.txt
 
 run:
-	$(PYTHON) main.py
+	.venv/bin/python main.py
 
 test:
-	$(PYTHON) -m pytest
+	.venv/bin/python -m pytest
